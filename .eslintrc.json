@@ -1,0 +1,108 @@
+{
+    "root": true,
+    "ignorePatterns": [
+        "**/*.spec.ts",
+        "**/*.routes.ts",
+        "eslint-rules/**",
+        "eslint-local-rules.cjs"
+    ],
+    "overrides": [
+        {
+            "files": [
+                "*.ts"
+            ],
+            "parser": "@typescript-eslint/parser",
+            "parserOptions": {
+                "project": [
+                    "tsconfig.json"
+                ],
+                "createDefaultProgram": true
+            },
+            "plugins": [
+                "@angular-eslint",
+                "@typescript-eslint",
+                "complexity",
+                "local-rules"
+            ],
+            "extends": [
+                "plugin:@angular-eslint/recommended",
+                "plugin:@angular-eslint/template/process-inline-templates"
+            ],
+            "rules": {
+                "@angular-eslint/directive-selector": [
+                    "error",
+                    {
+                        "type": "attribute",
+                        "prefix": "ghk",
+                        "style": "camelCase"
+                    }
+                ],
+                "@angular-eslint/component-selector": [
+                    "error",
+                    {
+                        "type": "element",
+                        "prefix": "ghk",
+                        "style": "kebab-case"
+                    }
+                ],
+                "indent": [
+                    "error",
+                    4
+                ],
+                "object-curly-spacing": [
+                    "error",
+                    "always"
+                ],
+                "quotes": [
+                    "error",
+                    "single"
+                ],
+                "max-lines": [
+                    "error",
+                    160
+                ],
+                "max-len": [
+                    "error",
+                    {
+                        "code": 120
+                    }
+                ],
+                "complexity": [
+                    "error",
+                    5
+                ],
+                "max-lines-per-function": [
+                    "error",
+                    {
+                        "max": 10,
+                        "skipComments": true,
+                        "skipBlankLines": true
+                    }
+                ],
+                "no-multiple-empty-lines": [
+                    "error",
+                    {
+                        "max": 1,
+                        "maxBOF": 0,
+                        "maxEOF": 1
+                    }
+                ],
+                "local-rules/sort-imports-by-length": [
+                    "warn",
+                    {
+                        "sortSpecifiersByLength": true
+                    }
+                ]
+            }
+        },
+        {
+            "files": [
+                "*.html"
+            ],
+            "extends": [
+                "plugin:@angular-eslint/template/recommended"
+            ],
+            "rules": {}
+        }
+    ]
+}

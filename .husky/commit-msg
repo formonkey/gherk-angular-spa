@@ -1,0 +1,79 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Get the commit message
+COMMIT_MSG_FILE=$1
+COMMIT_MSG=$(cat "$COMMIT_MSG_FILE")
+
+# Extract commit type from conventional commit format
+# Expected format: type(scope): message
+# Examples: feat: add feature, fix: bug fix, chore: update deps
+COMMIT_TYPE=$(echo "$COMMIT_MSG" | grep -oE '^(feat|fix|docs|style|refactor|perf|test|chore|build|ci|revert)(\(.+\))?:' | sed 's/(.*)://' | sed 's/://')
+
+if [ -z "$COMMIT_TYPE" ]; then
+  echo "⚠️  Commit message doesn't follow conventional commits format."
+  echo "Expected format: type(scope): message"
+  echo "Types: feat, fix, docs, style, refactor, perf, test, chore, build, ci, revert"
+  echo "Example: feat: add new feature"
+  exit 0  # Don't block commit, just warn
+fi
+
+echo "📝 Commit type detected: $COMMIT_TYPE"
+
+# Determine version bump based on commit type
+case "$COMMIT_TYPE" in
+  feat)
+    BUMP_TYPE="minor"
+    echo "🔼 Will bump MINOR version (new feature)"
+    ;;
+  fix)
+    BUMP_TYPE="patch"
+    echo "🔼 Will bump PATCH version (bug fix)"
+    ;;
+  perf)
+    BUMP_TYPE="patch"
+    echo "🔼 Will bump PATCH version (performance improvement)"
+    ;;
+  *)
+    echo "ℹ️  No version bump for commit type: $COMMIT_TYPE"
+    exit 0
+    ;;
+esac
+
+# Read current version from package.json
+CURRENT_VERSION=$(node -p "require('./package.json').version")
+echo "📦 Current version: $CURRENT_VERSION"
+
+# Bump version
+case "$BUMP_TYPE" in
+  minor)
+    NEW_VERSION=$(node -e "
+      const v = '$CURRENT_VERSION'.split('.');
+      v[1] = parseInt(v[1]) + 1;
+      v[2] = 0;
+      console.log(v.join('.'));
+    ")
+    ;;
+  patch)
+    NEW_VERSION=$(node -e "
+      const v = '$CURRENT_VERSION'.split('.');
+      v[2] = parseInt(v[2]) + 1;
+      console.log(v.join('.'));
+    ")
+    ;;
+esac
+
+echo "🆕 New version: $NEW_VERSION"
+
+# Update package.json
+node -e "
+  const fs = require('fs');
+  const pkg = require('./package.json');
+  pkg.version = '$NEW_VERSION';
+  fs.writeFileSync('./package.json', JSON.stringify(pkg, null, 4) + '\n');
+"
+
+# Stage the updated package.json
+git add package.json
+
+echo "✅ Version bumped to $NEW_VERSION and staged for commit"

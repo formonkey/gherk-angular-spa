@@ -1,0 +1,74 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🔍 Running linters..."
+
+# Run ESLint
+echo "📝 Running ESLint..."
+npm run lint:fix
+if [ $? -ne 0 ]; then
+  echo "❌ ESLint failed. Please fix the errors before committing."
+  exit 1
+fi
+
+# Run Stylelint
+echo "🎨 Running Stylelint..."
+npm run lint:styles:fix
+if [ $? -ne 0 ]; then
+  echo "❌ Stylelint failed. Please fix the errors before committing."
+  exit 1
+fi
+
+echo "✅ Linters passed!"
+
+echo "🧪 Running tests with coverage..."
+npm test
+
+if [ $? -ne 0 ]; then
+  echo "❌ Tests failed. Please fix the tests before committing."
+  exit 1
+fi
+
+# Check coverage threshold (95%)
+echo "📊 Checking coverage threshold..."
+COVERAGE_FILE="coverage/coverage-summary.json"
+
+if [ ! -f "$COVERAGE_FILE" ]; then
+  echo "❌ Coverage file not found. Tests may not have run correctly."
+  exit 1
+fi
+
+# Extract coverage percentages using node
+COVERAGE_CHECK=$(node -e "
+const fs = require('fs');
+const coverage = JSON.parse(fs.readFileSync('$COVERAGE_FILE', 'utf8'));
+const total = coverage.total;
+const threshold = 95;
+
+const statements = total.statements.pct;
+const branches = total.branches.pct;
+const functions = total.functions.pct;
+const lines = total.lines.pct;
+
+console.log('Statements:', statements + '%');
+console.log('Branches:', branches + '%');
+console.log('Functions:', functions + '%');
+console.log('Lines:', lines + '%');
+
+if (statements < threshold || branches < threshold || functions < threshold || lines < threshold) {
+  console.log('❌ Coverage is below ' + threshold + '%');
+  process.exit(1);
+} else {
+  console.log('✅ Coverage is above ' + threshold + '%');
+  process.exit(0);
+}
+")
+
+echo "$COVERAGE_CHECK"
+
+if [ $? -ne 0 ]; then
+  echo "❌ Coverage threshold not met (95% required)"
+  exit 1
+fi
+
+echo "✅ All checks passed! Proceeding with commit..."

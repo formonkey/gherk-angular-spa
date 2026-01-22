@@ -1,0 +1,27 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { BootstrapComponent } from '../bootstrap.component';
+
+describe('BootstrapComponent', () => {
+    let component: BootstrapComponent;
+    let fixture: ComponentFixture<BootstrapComponent>;
+
+    beforeEach(async () => {
+        await TestBed.configureTestingModule({
+            imports: [
+                BootstrapComponent
+            ]
+        }).compileComponents();
+
+        fixture = TestBed.createComponent(BootstrapComponent);
+        component = fixture.componentInstance;
+
+        fixture.detectChanges();
+    })
+
+    describe('when class', () => {
+        it('should create the component', () => {
+            expect(component).toBeTruthy();
+        })
+    })
+})

@@ -1,0 +1,121 @@
+{
+    "common": {
+        "buttons": {
+            "submit": "Enviar",
+            "cancel": "Cancelar",
+            "back": "Volver",
+            "continue": "Continuar",
+            "save": "Guardar",
+            "delete": "Eliminar",
+            "edit": "Editar",
+            "close": "Cerrar"
+        },
+        "messages": {
+            "loading": "Cargando...",
+            "error": "Ha ocurrido un error",
+            "success": "Operación exitosa",
+            "noData": "No hay datos disponibles",
+            "confirmDelete": "¿Estás seguro de que deseas eliminar?"
+        },
+        "validation": {
+            "required": "Este campo es obligatorio",
+            "email": "Ingrese un email válido",
+            "minLength": "Mínimo {{min}} caracteres",
+            "maxLength": "Máximo {{max}} caracteres",
+            "pattern": "Formato inválido"
+        }
+    },
+    "auth": {
+        "login": {
+            "title": "Iniciar Sesión",
+            "subtitle": "Accede a tu cuenta",
+            "usernameLabel": "Usuario",
+            "usernamePlaceholder": "Ingresa tu usuario",
+            "passwordLabel": "Contraseña",
+            "passwordPlaceholder": "Ingresa tu contraseña",
+            "forgotPasswordLink": "¿Olvidaste tu contraseña?",
+            "submitButton": "Iniciar sesión"
+        },
+        "forgotPassword": {
+            "title": "Recuperar Contraseña",
+            "subtitle": "Te enviaremos un enlace para restablecer tu contraseña",
+            "usernameLabel": "Usuario",
+            "usernamePlaceholder": "Introduce tu usuario",
+            "submitButton": "Enviar enlace",
+            "successMessage": "Hemos enviado un enlace de recuperación a tu correo",
+            "successSubtitle": "Revisa tu bandeja de entrada",
+            "backToLogin": "Volver al inicio de sesión"
+        },
+        "newPassword": {
+            "currentPasswordLabel": "Contraseña actual",
+            "currentPasswordPlaceholder": "Ingresa tu contraseña actual",
+            "newPasswordLabel": "Nueva contraseña",
+            "newPasswordPlaceholder": "Ingresa tu nueva contraseña",
+            "confirmPasswordLabel": "Confirmar contraseña",
+            "confirmPasswordPlaceholder": "Confirma tu nueva contraseña",
+            "requirements": {
+                "title": "La contraseña debe contener:",
+                "minLength": "Al menos 8 caracteres",
+                "specialChar": "Un carácter especial",
+                "uppercase": "Una letra mayúscula",
+                "lowercase": "Una letra minúscula",
+                "number": "Un número"
+            },
+            "passwordsMatch": "Las contraseñas coinciden",
+            "passwordsMismatch": "Las contraseñas no coinciden",
+            "validatingToken": "Validando token...",
+            "invalidToken": "El token de recuperación es inválido o ha expirado",
+            "noToken": "No se proporcionó un token de recuperación",
+            "successMessage": "¡Contraseña restablecida!",
+            "successSubtitle": "Tu contraseña ha sido actualizada correctamente",
+            "redirecting": "Redirigiendo al inicio de sesión..."
+        },
+        "resetPassword": {
+            "backToLogin": "Volver al inicio de sesión",
+            "title": "Restablecer Contraseña",
+            "subtitle": "Ingresa tu nueva contraseña",
+            "submitButton": "Restablecer contraseña"
+        },
+        "changePassword": {
+            "backToLogin": "Volver al inicio de sesión",
+            "title": "Cambiar la contraseña",
+            "subtitle": "Tu contraseña ya no es válida",
+            "submitButton": "Cambiar contraseña"
+        }
+    },
+    "home": {
+        "menu": {
+            "dashboard": "Dashboard",
+            "calendar": "Calendario",
+            "documents": "Documentos",
+            "absences": "Ausencias"
+        }
+    },
+    "timeTracking": {
+        "title": "Control de Fichaje",
+        "subtitle": "Registra tu actividad diaria",
+        "timeSuffix": "hrs",
+        "status": {
+            "notStarted": "Sin Iniciar",
+            "active": "En Turno",
+            "paused": "En Pausa",
+            "finished": "Finalizado"
+        },
+        "actions": {
+            "start": "Empezar tu Jornada",
+            "pause": "Pausar Jornada",
+            "resume": "Reanudar Jornada",
+            "finish": "Finalizar"
+        },
+        "modal": {
+            "pauseTitle": "Pausar Jornada",
+            "pauseType": "Tipo de Pausa",
+            "selectType": "Selecciona un tipo de pausa",
+            "required": "Este campo es obligatorio",
+            "observations": "Observaciones",
+            "observationsPlaceholder": "Añade observaciones (opcional)",
+            "cancel": "Cancelar",
+            "confirm": "Confirmar"
+        }
+    }
+}
